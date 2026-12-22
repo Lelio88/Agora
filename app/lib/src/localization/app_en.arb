@@ -584,5 +584,8 @@
   "openProfileQuestion": "Create a close one for {name}?",
   "openProfileBody": "A copy of {name}'s upcoming events will be added to your close ones, at the level of detail they chose. It does not update: open the link again to refresh it.",
   "openProfileConfirm": "Create close one",
-  "openProfileDone": "{name} is now in your close ones."
+  "openProfileDone": "{name} is now in your close ones.",
+  "widgetEmptyDay": "Nothing planned",
+  "widgetStale": "Open Agora to refresh",
+  "widgetAllDay": "All day"
 }

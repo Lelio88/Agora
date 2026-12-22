@@ -37,6 +37,9 @@ class FakeCalendarRepository implements CalendarRepository {
       .where((c) => c != 'fetchAgenda' && c != 'countSimilarEvents')
       .toList(growable: false);
   AppException? nextError;
+
+  /// Tant qu'il n'est pas complété, la lecture de l'agenda reste « en vol ».
+  Completer<void>? gate;
   int _ticks = 0;
   int _nextId = 1;
 
@@ -65,6 +68,7 @@ class FakeCalendarRepository implements CalendarRepository {
   @override
   Future<List<AgendaItem>> fetchAgenda(DateTime from, DateTime to) async {
     await _record('fetchAgenda');
+    await gate?.future;
     return items
         .where((i) => i.start.isBefore(to) && i.end.isAfter(from))
         .toList();

@@ -1184,5 +1184,11 @@
   "openProfileConfirm": "Créer le proche",
   "@openProfileConfirm": {"description": "Bouton qui copie l'agenda d'un lien de profil."},
   "openProfileDone": "{name} est dans tes proches.",
-  "@openProfileDone": {"description": "Confirmation après l'ouverture d'un lien de profil.", "placeholders": {"name": {"type": "String"}}}
+  "@openProfileDone": {"description": "Confirmation après l'ouverture d'un lien de profil.", "placeholders": {"name": {"type": "String"}}},
+  "widgetEmptyDay": "Rien de prévu",
+  "@widgetEmptyDay": {"description": "Widget d'écran d'accueil : jour sans rdv."},
+  "widgetStale": "Ouvre Agora pour actualiser",
+  "@widgetStale": {"description": "Widget d'écran d'accueil : la copie de l'agenda est trop ancienne."},
+  "widgetAllDay": "Journée",
+  "@widgetAllDay": {"description": "Widget d'écran d'accueil : à la place de l'heure d'un rdv qui dure toute la journée ; court."}
 }

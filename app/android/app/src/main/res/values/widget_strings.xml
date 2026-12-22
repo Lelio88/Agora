@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name_widget">Agora</string>
+    <string name="widget_description">Ton agenda : le jour, la semaine ou le mois selon la taille.</string>
+    <string name="widget_no_data">Ouvre Agora pour afficher ton agenda.</string>
+</resources>

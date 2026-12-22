@@ -40,11 +40,14 @@ import 'package:agora/src/features/discord/data/supabase_discord_repository.dart
 import 'package:agora/src/features/groups/application/groups_providers.dart';
 import 'package:agora/src/features/groups/application/twin_providers.dart';
 import 'package:agora/src/features/groups/data/supabase_groups_repository.dart';
+import 'package:agora/src/features/home_screen_widget/application/widget_providers.dart';
+import 'package:agora/src/features/home_screen_widget/data/home_widget_store.dart';
 import 'package:agora/src/features/profile/application/profile_providers.dart';
 import 'package:agora/src/features/profile/data/supabase_profile_repository.dart';
 import 'package:agora/src/features/profile_link/application/profile_link_providers.dart';
 import 'package:agora/src/features/profile_link/data/supabase_profile_link_repository.dart';
 import 'package:agora/src/routing/auth_redirect.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:http/http.dart' as http;
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -100,4 +103,9 @@ List<Override> prodOverrides(SupabaseClient client) => [
   linkOpenerProvider.overrideWith((ref) => const UrlLauncherLinkOpener()),
   sharerProvider.overrideWith((ref) => const SharePlusSharer()),
   introSoundProvider.overrideWith((ref) => AudioPlayersIntroSound()),
+  widgetStoreProvider.overrideWith(
+    (ref) => !kIsWeb && defaultTargetPlatform == TargetPlatform.android
+        ? const HomeWidgetStore()
+        : const NoWidgetStore(),
+  ),
 ];

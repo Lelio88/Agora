@@ -2040,4 +2040,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String openProfileDone(String name) {
     return '$name is now in your close ones.';
   }
+
+  @override
+  String get widgetEmptyDay => 'Nothing planned';
+
+  @override
+  String get widgetStale => 'Open Agora to refresh';
+
+  @override
+  String get widgetAllDay => 'All day';
 }

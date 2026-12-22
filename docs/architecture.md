@@ -341,6 +341,21 @@ Détail complet : [`auth-architecture.md`](./auth-architecture.md). Invariants :
 - **Android** : `INTERNET` déclarée dans le manifeste principal (le gabarit Flutter ne la met que
   dans les manifestes debug/profile) ; `applicationId` `app.agora`.
 
+### Widget d'écran d'accueil (Android)
+
+Un seul widget, redimensionnable : petit = le jour, large = les sept prochains jours, grand = le
+mois. Feature `home_screen_widget`, plus `android/.../widget/AgoraWidgetProvider.kt`.
+
+- **L'app écrit, le widget dessine.** `widgetPublicationProvider` prépare en JSON la grille de ce
+  mois et du suivant (heures, libellés et langue déjà calculés) ; le Kotlin choisit le jour courant.
+  Aucun accès au serveur ni session dans le code natif : un jeton rafraîchi à deux endroits
+  déconnecterait le membre. En contrepartie, un rdv ajouté par quelqu'un d'autre n'apparaît qu'à
+  l'ouverture suivante de l'app.
+- **Vie privée.** La copie ne contient que ce que l'app affiche (`my_agenda()` moins les agendas
+  masqués). Elle n'existe que si un widget est posé, s'efface à la déconnexion et reste hors des
+  sauvegardes (`res/xml/backup_rules.xml`, `data_extraction_rules.xml`).
+- Le widget se redessine aussi toutes les 30 min : le jour change sans ouvrir l'app.
+
 ## 8. Patterns imposés
 
 - **Migrations immuables** : une migration déjà appliquée en prod n'est **jamais** modifiée. Pour
@@ -474,3 +489,5 @@ jeton. Pile, pièges, première installation et répétition locale :
   `RETURNING`) : la règle de lecture `private.can_read_calendar(id)` relit la table, où la ligne
   tout juste insérée n'est pas encore visible — PostgREST répond 403 et rien n'est créé. Les faux
   dépôts des tests ne le voient pas : insérer, puis relire (`createCalendar`).
+- ❌ Donner au widget d'accueil sa propre lecture du serveur avec la session de l'app, ou écrire
+  sa copie sans vérifier que la lecture n'est pas dépassée : elle survivrait à la déconnexion.

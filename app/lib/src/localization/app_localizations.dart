@@ -3540,6 +3540,24 @@ abstract class AppLocalizations {
   /// In fr, this message translates to:
   /// **'{name} est dans tes proches.'**
   String openProfileDone(String name);
+
+  /// Widget d'écran d'accueil : jour sans rdv.
+  ///
+  /// In fr, this message translates to:
+  /// **'Rien de prévu'**
+  String get widgetEmptyDay;
+
+  /// Widget d'écran d'accueil : la copie de l'agenda est trop ancienne.
+  ///
+  /// In fr, this message translates to:
+  /// **'Ouvre Agora pour actualiser'**
+  String get widgetStale;
+
+  /// Widget d'écran d'accueil : à la place de l'heure d'un rdv qui dure toute la journée ; court.
+  ///
+  /// In fr, this message translates to:
+  /// **'Journée'**
+  String get widgetAllDay;
 }
 
 class _AppLocalizationsDelegate

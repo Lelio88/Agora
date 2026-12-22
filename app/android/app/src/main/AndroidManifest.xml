@@ -5,7 +5,9 @@
     <application
         android:label="Agora"
         android:name="${applicationName}"
-        android:icon="@mipmap/ic_launcher">
+        android:icon="@mipmap/ic_launcher"
+        android:fullBackupContent="@xml/backup_rules"
+        android:dataExtractionRules="@xml/data_extraction_rules">
         <activity
             android:name=".MainActivity"
             android:exported="true"
@@ -47,6 +49,18 @@
                 <data android:scheme="app.agora" android:host="login-callback"/>
             </intent-filter>
         </activity>
+        <!-- Le widget d'écran d'accueil (agenda du jour, de la semaine, du mois). -->
+        <receiver
+            android:name=".widget.AgoraWidgetProvider"
+            android:label="@string/app_name_widget"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/agora_widget_info"/>
+        </receiver>
         <!-- Don't delete the meta-data below.
              This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
         <meta-data

@@ -2054,4 +2054,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String openProfileDone(String name) {
     return '$name est dans tes proches.';
   }
+
+  @override
+  String get widgetEmptyDay => 'Rien de prévu';
+
+  @override
+  String get widgetStale => 'Ouvre Agora pour actualiser';
+
+  @override
+  String get widgetAllDay => 'Journée';
 }

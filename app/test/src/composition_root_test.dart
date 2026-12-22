@@ -21,6 +21,8 @@ import 'package:agora/src/features/directions/data/supabase_travel_repository.da
 import 'package:agora/src/features/discord/data/supabase_discord_repository.dart';
 import 'package:agora/src/features/groups/application/groups_providers.dart';
 import 'package:agora/src/features/groups/data/supabase_groups_repository.dart';
+import 'package:agora/src/features/home_screen_widget/application/widget_providers.dart';
+import 'package:agora/src/features/home_screen_widget/data/home_widget_store.dart';
 import 'package:agora/src/features/profile/application/profile_providers.dart';
 import 'package:agora/src/features/profile/data/supabase_profile_repository.dart';
 import 'package:agora/src/features/profile_link/application/profile_link_providers.dart';
@@ -37,6 +39,8 @@ void main() {
     final container = ProviderContainer(overrides: prodOverrides(client));
     addTearDown(container.dispose);
 
+    // Les tests se jouent comme sur Android.
+    expect(container.read(widgetStoreProvider), isA<HomeWidgetStore>());
     expect(
       container.read(authRepositoryProvider),
       isA<SupabaseAuthRepository>(),

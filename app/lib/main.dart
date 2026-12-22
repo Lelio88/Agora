@@ -19,6 +19,7 @@ import 'package:agora/src/composition_root.dart';
 import 'package:agora/src/device/page_location.dart';
 import 'package:agora/src/exceptions/async_error_logger.dart';
 import 'package:agora/src/features/assistant/application/assistant_providers.dart';
+import 'package:agora/src/features/home_screen_widget/presentation/home_widget_sync.dart';
 import 'package:agora/src/routing/app_router.dart';
 import 'package:agora/src/routing/auth_redirect.dart';
 import 'package:agora/src/supabase/oauth_callback.dart';
@@ -55,7 +56,7 @@ Future<void> main() async {
         ),
         resumedLinkProvider.overrideWithValue(ResumedLink(resumedLink)),
       ],
-      child: const AgoraApp(),
+      child: const HomeWidgetSync(child: AgoraApp()),
     ),
   );
 }
