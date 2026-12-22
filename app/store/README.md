@@ -414,6 +414,16 @@ Agenda : en parcourant les semaines ou les mois, l'agenda ne vous ramène plus s
 Vos retours : heianenterpriseyt@gmail.com
 ```
 
+### Notes de version — 0.15.0+23 (widget d'écran d'accueil)
+
+Français, envoyées sur `alpha` :
+
+```
+Nouveau : un widget pour votre écran d'accueil. Selon sa taille, il montre la journée, la semaine ou le mois de votre agenda. Ajoutez-le depuis les widgets de votre téléphone, puis ouvrez Agora une fois. Il se met à jour quand vous ouvrez l'application.
+
+Vos retours : heianenterpriseyt@gmail.com
+```
+
 **Aux versions suivantes, le ton change** : on n'y met que ce qui a bougé
 depuis la précédente. Et il faut incrémenter `version:` dans
 `app/pubspec.yaml` — Play refuse deux bundles portant le même `versionCode`.
